@@ -1,0 +1,23 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Variables de entorno reales (nunca subir a Git)
+.env
+.env.dev
+.env.prod
+.env.local
+
+# Archivos generados por Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+db.sqlite3
+staticfiles/
+
+# Archivos subidos por usuarios en desarrollo (fotos y QRs locales)
+media/*
+!media/.gitkeep
+
+# Archivos de macOS
+.DS_Store

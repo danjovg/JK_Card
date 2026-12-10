@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="5;url=https://www.jkenergy.com.gt">
+    <title>Credencial no encontrada | JK Energy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #e8f1f8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .box {
+            max-width: 420px;
+            background: #fff;
+            padding: 32px 24px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,82,155,0.15);
+            border-top: 6px solid #00A859;
+        }
+        img { max-height: 65px; margin-bottom: 18px; }
+        h1 { color: #00529B; font-size: 1.2rem; margin-bottom: 10px; }
+        p { color: #4a5568; font-size: 0.88rem; line-height: 1.5; margin-bottom: 20px; }
+        a {
+            display: inline-block;
+            background: #00529B;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <img src="{% static 'img/logo_jk.png' %}" alt="JK Energy">
+        <h1>Credencial o enlace no válido</h1>
+        <p>El enlace consultado no corresponde a una credencial registrada en nuestro sistema. Serás redirigido al sitio oficial en 5 segundos.</p>
+        <a href="https://www.jkenergy.com.gt">Ir a www.jkenergy.com.gt</a>
+    </div>
+</body>
+</html>
