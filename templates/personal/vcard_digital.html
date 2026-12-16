@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>{{ empleado.nombres }} {{ empleado.apellidos }} | JK Energy</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
     <style>
         :root {
             --jk-azul: #00529B;
@@ -20,12 +21,12 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 18px;
         }
         .scene {
             width: 100%;
             max-width: 380px;
-            height: 620px;
+            height: 650px;
             perspective: 1200px;
             -webkit-perspective: 1200px;
         }
@@ -66,48 +67,106 @@
             transform: rotateY(180deg);
             -webkit-transform: rotateY(180deg);
             background: linear-gradient(165deg, #ffffff 60%, #eef6fc 100%);
-            padding: 24px 20px;
+            padding: 20px 18px;
             text-align: center;
             z-index: 1;
         }
 
         /* ANVERSO */
-        .header-logo { padding: 20px 20px 10px; text-align: center; background: #fff; z-index: 2; }
-        .header-logo img { max-height: 78px; width: auto; object-fit: contain; }
-        .banner-geometrico {
-            position: relative; height: 170px; background: var(--jk-azul);
-            border-top: 10px solid var(--jk-verde);
-            clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
-            display: flex; justify-content: center;
+        .header-logo { padding: 16px 20px 8px; text-align: center; background: #fff; z-index: 2; }
+        .header-logo img { max-height: 70px; width: auto; object-fit: contain; }
+        
+        /* Doble capa para replicar el borde verde en ángulo del carnet físico */
+        .banner-wrap {
+            position: relative;
+            height: 175px;
+            background: var(--jk-verde);
+            clip-path: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%);
+            z-index: 2;
         }
-        .foto-wrapper { position: relative; margin-top: -155px; z-index: 3; display: flex; justify-content: center; }
+        .banner-geometrico {
+            position: absolute;
+            inset: 10px 0 10px 0;
+            background: var(--jk-azul);
+            clip-path: polygon(0 0, 100% 0, 100% 73%, 50% 98%, 0 73%);
+        }
+
+        /* Foto alineada a ras de la franja verde superior igual que el físico */
+        .foto-wrapper { position: relative; margin-top: -175px; z-index: 4; display: flex; justify-content: center; }
         .foto-marco {
-            width: 175px; height: 195px; border-radius: 28px; border: 6px solid var(--jk-verde);
-            overflow: hidden; background: #f0f0f0; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            width: 172px; height: 192px; border-radius: 28px; border: 6px solid var(--jk-verde);
+            overflow: hidden; background: #f0f0f0; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
         }
         .foto-marco img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Fondo con marca de agua SVG de paneles solares */
         .datos-anverso {
-            text-align: center; padding: 14px 20px; z-index: 2;
-            background: linear-gradient(rgba(255,255,255,0.92), rgba(244,249,253,0.96));
-            flex-grow: 1; display: flex; flex-direction: column; justify-content: center;
+            position: relative;
+            text-align: center;
+            padding: 12px 20px;
+            z-index: 2;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
         }
-        .badge-estado { display: inline-block; margin: 0 auto 8px; padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+        .badge-estado { display: inline-block; margin: 0 auto 5px; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
         .badge-activo { background: #e3f9ec; color: #008744; }
         .badge-inactivo { background: #fde8e8; color: #c81e1e; }
-        .nombre-empleado { color: var(--jk-azul); font-size: 1.35rem; font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
-        .cargo-empleado { color: var(--jk-verde); font-size: 0.92rem; font-weight: 700; font-style: italic; text-transform: uppercase; margin-bottom: 14px; }
-        .dpi-empleado { color: #111; font-size: 1.05rem; font-weight: 700; font-style: italic; }
-        .footer-sede { background: var(--jk-azul); border-top: 8px solid var(--jk-verde); color: #ffffff; text-align: center; padding: 12px; font-style: italic; font-weight: 600; font-size: 0.95rem; }
+        .timestamp-verificacion { font-size: 0.64rem; color: #718096; margin-bottom: 8px; font-weight: 600; }
+        .nombre-empleado { color: var(--jk-azul); font-size: 1.32rem; font-weight: 800; line-height: 1.15; margin-bottom: 5px; }
+        .cargo-empleado { color: var(--jk-verde); font-size: 0.88rem; font-weight: 700; font-style: italic; text-transform: uppercase; margin-bottom: 3px; }
+        .depto-empleado { color: #555; font-size: 0.74rem; font-weight: 600; margin-bottom: 10px; }
+        .dpi-empleado { color: #111; font-size: 1.02rem; font-weight: 700; font-style: italic; }
+        .meta-carnet { font-size: 0.72rem; color: #555; margin-top: 5px; font-weight: 600; }
+        
+        .footer-sede {
+            background: var(--jk-azul);
+            border-top: 8px solid var(--jk-verde);
+            color: #ffffff;
+            padding: 11px;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .flag-gt {
+            width: 24px;
+            height: 16px;
+            border-radius: 2px;
+            border: 1px solid rgba(255,255,255,0.65);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+            flex-shrink: 0;
+        }
 
         /* REVERSO */
-        .qr-box { background: #fff; padding: 12px; border-radius: 18px; border: 3px solid var(--jk-verde); display: inline-block; margin: 10px auto; box-shadow: 0 8px 20px rgba(0,168,89,0.15); }
-        .qr-box img { width: 155px; height: 155px; display: block; }
-        .info-lista { text-align: left; font-size: 0.85rem; color: #333; margin: 10px 0; background: #f7fafc; padding: 12px 15px; border-radius: 12px; border-left: 4px solid var(--jk-azul); }
-        .info-lista p { margin-bottom: 6px; }
-        .btn-accion { display: block; width: 100%; padding: 12px; margin-top: 8px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .qr-box { background: #fff; padding: 10px; border-radius: 18px; border: 3px solid var(--jk-verde); display: inline-block; margin: 6px auto; box-shadow: 0 8px 20px rgba(0,168,89,0.15); }
+        .qr-box img { width: 135px; height: 135px; display: block; }
+        .info-lista { text-align: left; font-size: 0.78rem; color: #333; margin: 6px 0; background: #f7fafc; padding: 10px 13px; border-radius: 12px; border-left: 4px solid var(--jk-azul); }
+        .info-lista p { margin-bottom: 4px; }
+        .btn-accion { display: block; width: 100%; padding: 10px; margin-top: 6px; border-radius: 11px; text-decoration: none; font-weight: 700; font-size: 0.84rem; border: none; cursor: pointer; }
         .btn-vcf { background: var(--jk-verde); color: #fff; }
         .btn-wa { background: var(--jk-azul); color: #fff; }
-        .hint-flip { margin-top: 14px; font-size: 0.8rem; color: #4a5568; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+        .btn-sec { background: #e2e8f0; color: #1a202c; padding: 9px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.78rem; border: none; cursor: pointer; }
+
+        .btn-flip-toggle {
+            margin-top: 14px;
+            background: #ffffff;
+            color: var(--jk-azul);
+            border: 2px solid var(--jk-azul);
+            padding: 9px 18px;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,82,155,0.12);
+        }
     </style>
 </head>
 <body>
@@ -117,7 +176,9 @@
                 <div class="header-logo">
                     <img src="{% static 'img/logo_jk.png' %}" alt="JK Energy Soluciones Renovables">
                 </div>
-                <div class="banner-geometrico"></div>
+                <div class="banner-wrap">
+                    <div class="banner-geometrico"></div>
+                </div>
                 <div class="foto-wrapper">
                     <div class="foto-marco">
                         <img src="{{ empleado.foto.url }}" alt="{{ empleado.nombre_completo }}">
@@ -126,20 +187,38 @@
                 <div class="datos-anverso">
                     {% if empleado.activo %}
                         <span class="badge-estado badge-activo">● PERSONAL ACTIVO VERIFICADO</span>
+                        <span class="timestamp-verificacion" id="live-time"></span>
                     {% else %}
                         <span class="badge-estado badge-inactivo">✕ CREDENCIAL INACTIVA</span>
                     {% endif %}
                     <h1 class="nombre-empleado">{{ empleado.nombre_completo }}</h1>
                     <p class="cargo-empleado">{{ empleado.cargo }}</p>
+                    {% if empleado.departamento %}
+                        <p class="depto-empleado">{{ empleado.departamento }}</p>
+                    {% endif %}
                     <p class="dpi-empleado">DPI: {{ empleado.dpi }}</p>
+                    <p class="meta-carnet">
+                        {% if empleado.codigo_empleado %}ID: {{ empleado.codigo_empleado }} • {% endif %}Vigente hasta: {{ empleado.fecha_vencimiento|date:"d/m/Y" }}
+                    </p>
                 </div>
-                <div class="footer-sede">{{ empleado.sede }}</div>
+                <div class="footer-sede">
+                    <span>{{ empleado.sede }}</span>
+                    {% if "guatemala" in empleado.sede|lower %}
+                    <svg class="flag-gt" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-label="Bandera de Guatemala">
+                        <rect width="10" height="20" x="0" fill="#4997D0"/>
+                        <rect width="10" height="20" x="10" fill="#FFFFFF"/>
+                        <rect width="10" height="20" x="20" fill="#4997D0"/>
+                        <circle cx="15" cy="10" r="2.6" fill="#00A859"/>
+                        <path d="M13.5 11.5 L16.5 8.5 M16.5 11.5 L13.5 8.5" stroke="#B7791F" stroke-width="0.8"/>
+                    </svg>
+                    {% endif %}
+                </div>
             </div>
 
             <div class="card-face card-back">
                 <div>
-                    <h3 style="color: var(--jk-azul); font-size: 1rem;">VALIDACIÓN OFICIAL</h3>
-                    <p style="font-size: 0.75rem; color: #666;">personal.jkenergy.com.gt</p>
+                    <h3 style="color: var(--jk-azul); font-size: 0.95rem;">VALIDACIÓN OFICIAL NFC / QR</h3>
+                    <p style="font-size: 0.7rem; color: #666;">personal.jkenergy.com.gt</p>
                 </div>
                 {% if empleado.qr_code %}
                 <div class="qr-box">
@@ -150,24 +229,63 @@
                     <p><strong>Tel:</strong> {{ empleado.telefono }}</p>
                     <p><strong>Email:</strong> {{ empleado.correo }}</p>
                     {% if empleado.tipo_sangre %}
-                    <p><strong>Tipo de Sangre:</strong> {{ empleado.tipo_sangre }}</p>
+                    <p><strong>Tipo de Sangre:</strong> <span style="color:#c81e1e;font-weight:700;">{{ empleado.tipo_sangre }}</span></p>
                     {% endif %}
-                    <p style="font-size: 0.7rem; color: #718096; margin-top: 6px;">ID: {{ empleado.codigo_validacion|truncatechars:18 }}</p>
+                    {% if empleado.contacto_emergencia %}
+                    <p><strong>Emergencia:</strong> {{ empleado.contacto_emergencia }}</p>
+                    {% endif %}
+                    {% if empleado.certificaciones %}
+                    <p><strong>Certificaciones:</strong> {{ empleado.certificaciones }}</p>
+                    {% endif %}
                 </div>
                 {% if empleado.activo %}
                 <div onclick="event.stopPropagation();">
-                    <a href="{% url 'descargar_vcf' empleado.slug %}" class="btn-accion btn-vcf">+ Guardar Contacto (VCard)</a>
+                    <a href="{% url 'descargar_vcf' empleado.codigo_validacion %}" class="btn-accion btn-vcf">+ Guardar Contacto (VCard)</a>
                     <a href="https://wa.me/{{ empleado.telefono|cut:' '|cut:'-'|cut:'+' }}" target="_blank" class="btn-accion btn-wa">Contactar por WhatsApp</a>
+                    <div class="btn-grid">
+                        <a href="tel:{{ empleado.telefono|cut:' '|cut:'-' }}" class="btn-sec">📞 Llamar</a>
+                        <button type="button" class="btn-sec" onclick="compartirTarjeta()">📤 Compartir</button>
+                    </div>
                 </div>
                 {% endif %}
             </div>
         </div>
     </div>
-    <p class="hint-flip">🔄 Toca la tarjeta para girar y ver QR / Contacto</p>
+
+    <button type="button" class="btn-flip-toggle" id="flip-btn">🔄 Girar tarjeta (Ver QR y Contacto)</button>
+
     <script>
-        document.getElementById('vcard').addEventListener('click', function() {
-            this.classList.toggle('is-flipped');
-        });
+        const card = document.getElementById('vcard');
+        const flipBtn = document.getElementById('flip-btn');
+
+        function toggleFlip() {
+            card.classList.toggle('is-flipped');
+            flipBtn.innerText = card.classList.contains('is-flipped')
+                ? '🪪 Ver Frente del Carnet'
+                : '🔄 Girar tarjeta (Ver QR y Contacto)';
+        }
+
+        card.addEventListener('click', toggleFlip);
+        flipBtn.addEventListener('click', toggleFlip);
+
+        const timeEl = document.getElementById('live-time');
+        if (timeEl) {
+            const ahora = new Date();
+            timeEl.innerText = 'Consultado: ' + ahora.toLocaleDateString('es-GT') + ' ' + ahora.toLocaleTimeString('es-GT', {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function compartirTarjeta() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '{{ empleado.nombres }} {{ empleado.apellidos }} - JK Energy',
+                    text: 'Credencial oficial de {{ empleado.nombres }} {{ empleado.apellidos }} ({{ empleado.cargo }})',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Enlace copiado al portapapeles');
+            }
+        }
     </script>
 </body>
 </html>

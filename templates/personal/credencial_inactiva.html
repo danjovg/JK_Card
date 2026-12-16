@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Credencial No Vigente | JK Energy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jk-azul: #00529B;
+            --jk-rojo: #C53030;
+            --jk-rojo-bg: #FFF5F5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #f8e8e8, #dce4ec);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #1a202c;
+        }
+        .panel {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(197, 48, 48, 0.16);
+            text-align: center;
+        }
+        .panel-header {
+            padding: 26px 24px 18px;
+            border-bottom: 6px solid var(--jk-rojo);
+        }
+        .panel-header img {
+            max-height: 70px;
+            width: auto;
+        }
+        .panel-body {
+            padding: 28px 24px;
+        }
+        .alert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--jk-rojo-bg);
+            color: var(--jk-rojo);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            border: 1px solid rgba(197, 48, 48, 0.25);
+        }
+        h1 {
+            color: #1a202c;
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 0.88rem;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .aviso-box {
+            background: var(--jk-rojo-bg);
+            border-left: 4px solid var(--jk-rojo);
+            padding: 14px 16px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.82rem;
+            color: #742a2a;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+        .contacto-central {
+            font-size: 0.8rem;
+            color: #4a5568;
+            margin-bottom: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #edf2f7;
+        }
+        .contacto-central a {
+            color: var(--jk-azul);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            background: var(--jk-azul);
+            color: #ffffff;
+        }
+        .panel-footer {
+            background: var(--jk-azul);
+            color: #ffffff;
+            font-size: 0.78rem;
+            padding: 12px;
+            border-top: 5px solid var(--jk-rojo);
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="panel-header">
+            <img src="{% static 'img/logo_jk.png' %}" alt="JK Energy Soluciones Renovables">
+        </div>
+
+        <div class="panel-body">
+            <div class="alert-badge">
+                ✕ CREDENCIAL INACTIVA / NO VIGENTE
+            </div>
+
+            <h1>Esta identificación no se encuentra activa</h1>
+
+            <p>
+                La credencial consultada fue dada de baja o se encuentra fuera de servicio en el sistema oficial de <strong>JK Energy</strong>.
+            </p>
+
+            <div class="aviso-box">
+                <strong>Aviso de Seguridad:</strong><br>
+                El portador de esta credencial <strong>no está autorizado</strong> para realizar gestiones, cobros ni trabajos en nombre de la institución.
+            </div>
+
+            <div class="contacto-central">
+                ¿Necesitas verificar o reportar un incidente?<br>
+                Tel: <a href="tel:+50230605946">3060-5946</a> • <a href="mailto:ventas@jkenergy.org">ventas@jkenergy.org</a>
+            </div>
+
+            <a href="https://www.jkenergy.com.gt" class="btn-primary">
+                Ir al Sitio Web Oficial ↗
+            </a>
+        </div>
+
+        <div class="panel-footer">
+            JK Energy • Sistema Oficial de Validación
+        </div>
+    </div>
+</body>
+</html>

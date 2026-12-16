@@ -7,26 +7,43 @@ from .models import Empleado
 class EmpleadoAdmin(admin.ModelAdmin):
     list_display = (
         "miniatura_foto",
+        "codigo_empleado",
         "nombre_completo",
         "cargo",
-        "dpi",
         "activo",
-        "ver_tarjeta",
-        "miniatura_qr",
+        "acciones_rapidas",
+        "descargas_imprenta",
     )
-    list_filter = ("activo", "sede")
-    search_fields = ("nombres", "apellidos", "dpi", "cargo")
+    list_filter = ("activo", "sede", "departamento")
+    search_fields = ("codigo_empleado", "nombres", "apellidos", "dpi", "cargo")
     list_editable = ("activo",)
     readonly_fields = ("codigo_validacion", "slug", "qr_code", "url_oficial")
 
     fieldsets = (
-        ("Información del Gafete (Anverso)", {
-            "fields": ("nombres", "apellidos", "cargo", "dpi", "sede", "foto", "activo")
+        ("Identificación Corporativa (Anverso)", {
+            "fields": (
+                "codigo_empleado",
+                "nombres",
+                "apellidos",
+                "cargo",
+                "departamento",
+                "dpi",
+                "sede",
+                "vigencia",
+                "foto",
+                "activo",
+            )
         }),
-        ("Datos de Contacto y VCard (Reverso)", {
-            "fields": ("telefono", "correo", "tipo_sangre", "contacto_emergencia")
+        ("Datos de Contacto, Emergencia y Seguridad (Reverso / VCard)", {
+            "fields": (
+                "telefono",
+                "correo",
+                "tipo_sangre",
+                "contacto_emergencia",
+                "certificaciones",
+            )
         }),
-        ("Validación Digital Automática", {
+        ("Validación Digital NFC / QR", {
             "fields": ("url_oficial", "codigo_validacion", "qr_code")
         }),
     )
@@ -40,15 +57,21 @@ class EmpleadoAdmin(admin.ModelAdmin):
         return "-"
     miniatura_foto.short_description = "Foto"
 
-    def miniatura_qr(self, obj):
-        if obj.qr_code:
-            return format_html('<img src="{}" style="width:45px;height:45px;" />', obj.qr_code.url)
-        return "-"
-    miniatura_qr.short_description = "QR Oficial"
-
-    def ver_tarjeta(self, obj):
+    def acciones_rapidas(self, obj):
         return format_html(
-            '<a href="/validar/{}/" target="_blank" style="font-weight:bold;color:#00A859;">Abrir VCard ↗</a>',
+            '<a href="/validar/{}/" target="_blank" style="display:inline-block;padding:4px 8px;background:#00A859;color:#fff;border-radius:6px;text-decoration:none;font-weight:600;font-size:11px;margin-right:4px;">Ver VCard ↗</a>'
+            '<button type="button" onclick="navigator.clipboard.writeText(\'{}\');this.innerText=\'¡Copiado!\';setTimeout(()=>this.innerText=\'Copiar URL NFC\',1500);" '
+            'style="padding:4px 8px;background:#00529B;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;font-size:11px;">Copiar URL NFC</button>',
+            obj.codigo_validacion,
+            obj.url_oficial,
+        )
+    acciones_rapidas.short_description = "Digital / NFC"
+
+    def descargas_imprenta(self, obj):
+        return format_html(
+            '<a href="/imprimir/{}/anverso/" style="display:inline-block;padding:4px 8px;background:#2d3748;color:#fff;border-radius:6px;text-decoration:none;font-size:11px;margin-right:4px;">⬇ PNG Frente</a>'
+            '<a href="/imprimir/{}/reverso/" style="display:inline-block;padding:4px 8px;background:#4a5568;color:#fff;border-radius:6px;text-decoration:none;font-size:11px;">⬇ PNG Reverso+QR</a>',
+            obj.slug,
             obj.slug,
         )
-    ver_tarjeta.short_description = "Vista Pública"
+    descargas_imprenta.short_description = "Imprenta (300 DPI)"
