@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ titulo }} | JK Energy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --azul: #00529B; --verde: #00A859; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', sans-serif; background: #f1f6fb; padding: 24px 16px; color: #1a202c; }
+        .wrap { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,82,155,0.1); overflow: hidden; }
+        .head { background: var(--azul); color: #fff; padding: 20px 26px; border-bottom: 5px solid var(--verde); display: flex; justify-content: space-between; align-items: center; }
+        .head h1 { font-size: 1.08rem; font-weight: 800; }
+        .head a { color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 600; }
+        form { padding: 26px; }
+
+        /* Bloque de vista previa de fotografía */
+        .foto-panel {
+            display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+            background: #f8fafc; border: 1.5px dashed #cbd5e0; border-radius: 14px;
+            padding: 16px 20px; margin-bottom: 22px;
+        }
+        .foto-preview-box {
+            width: 96px; height: 110px; border-radius: 16px; border: 3px solid var(--verde);
+            overflow: hidden; background: #e2e8f0; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-size: 0.7rem; color: #718096; text-align: center; font-weight: 600;
+        }
+        .foto-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+        .foto-controls { flex: 1; min-width: 220px; }
+        .foto-controls label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--azul); margin-bottom: 6px; }
+        .foto-controls p { font-size: 0.73rem; color: #718096; margin-bottom: 10px; }
+
+        .section-title {
+            font-size: 0.75rem; font-weight: 800; color: var(--azul); text-transform: uppercase;
+            letter-spacing: 0.5px; margin: 20px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #edf2f7;
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+        .field label { display: block; font-size: 0.75rem; font-weight: 700; color: #2d3748; margin-bottom: 5px; }
+        .field input[type="text"],
+        .field input[type="email"],
+        .field input[type="date"],
+        .field select {
+            width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e0; border-radius: 9px;
+            font-family: inherit; font-size: 0.84rem; background: #fff; color: #1a202c;
+        }
+        .field input:focus, .field select:focus { outline: none; border-color: var(--azul); }
+        .field-check { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding: 13px 15px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; }
+        .errors { color: #c53030; font-size: 0.74rem; margin-top: 4px; }
+        .actions { margin-top: 24px; display: flex; gap: 10px; justify-content: flex-end; }
+        .btn { padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 0.86rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
+        .btn-save { background: var(--verde); color: #fff; }
+        .btn-cancel { background: #edf2f7; color: #2d3748; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="head">
+            <h1>{{ titulo }}</h1>
+            <div style="display:flex;gap:14px;align-items:center;"><a href="https://wa.me/50258315390?text=Hola,%20tengo%20una%20duda%20al%20crear/editar%20una%20credencial%20en%20el%20portal." target="_blank" style="background:rgba(255,255,255,0.18);padding:6px 11px;border-radius:8px;">🛠️ Soporte TI</a><a href="{% url 'rrhh_dashboard' %}">← Volver al panel</a></div>
+        </div>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Vista previa de fotografía -->
+            <div class="foto-panel">
+                <div class="foto-preview-box" id="preview-box">
+                    {% if empleado and empleado.foto %}
+                        <img src="{{ empleado.foto.url }}" id="foto-preview" alt="Foto actual">
+                    {% else %}
+                        <img src="" id="foto-preview" alt="Vista previa" style="display:none;">
+                        <span id="preview-placeholder">Sin foto</span>
+                    {% endif %}
+                </div>
+                <div class="foto-controls">
+                    <label for="id_foto_input">Fotografía del Colaborador</label>
+                    <p>Formato vertical recomendado (fondo claro). Al seleccionar una imagen verás la vista previa aquí.</p>
+                    {{ form.foto }}
+                    {% if form.foto.errors %}<div class="errors">{{ form.foto.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="section-title">Datos de Identificación y Vigencia</div>
+            <div class="grid">
+                {% for field in form %}
+                    {% if field.name in "codigo_empleado,nombres,apellidos,cargo,departamento,dpi,sede,fecha_ingreso,fecha_vencimiento" %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}<div class="errors">{{ field.errors }}</div>{% endif %}
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="section-title">Contacto, Emergencia y Control Interno</div>
+            <div class="grid">
+                {% for field in form %}
+                    {% if field.name in "telefono,correo,tipo_sangre,contacto_emergencia,certificaciones,motivo_baja" %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}<div class="errors">{{ field.errors }}</div>{% endif %}
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="field-check">
+                {{ form.activo }}
+                <label for="{{ form.activo.id_for_label }}" style="margin:0;font-size:0.84rem;font-weight:700;">Credencial Activa (visible al escanear NFC / QR)</label>
+            </div>
+
+            <div class="actions">
+                <a href="{% url 'rrhh_dashboard' %}" class="btn btn-cancel">Cancelar</a>
+                <button type="submit" class="btn btn-save">Guardar Credencial</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const inputFoto = document.getElementById('id_foto_input');
+        const imgPreview = document.getElementById('foto-preview');
+        const placeholder = document.getElementById('preview-placeholder');
+
+        if (inputFoto) {
+            inputFoto.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        imgPreview.src = ev.target.result;
+                        imgPreview.style.display = 'block';
+                        if (placeholder) placeholder.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

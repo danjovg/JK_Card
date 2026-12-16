@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Acceso Recursos Humanos | JK Energy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --azul: #00529B; --verde: #00A859; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #e8f1f8, #cfdce6);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .card {
+            width: 100%; max-width: 400px; background: #fff; border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0,82,155,0.16); overflow: hidden;
+        }
+        .header { padding: 28px 24px 18px; text-align: center; border-bottom: 5px solid var(--verde); }
+        .header img { max-height: 68px; margin-bottom: 10px; }
+        .header h1 { font-size: 1.05rem; color: var(--azul); font-weight: 800; }
+        .header p { font-size: 0.78rem; color: #718096; margin-top: 4px; }
+        form { padding: 26px 24px; }
+        .error {
+            background: #fff5f5; color: #c53030; border-left: 4px solid #c53030;
+            padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; margin-bottom: 16px;
+        }
+        label { display: block; font-size: 0.78rem; font-weight: 700; color: #2d3748; margin-bottom: 6px; }
+        input {
+            width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e0; border-radius: 10px;
+            font-family: inherit; font-size: 0.88rem; margin-bottom: 16px; outline: none;
+        }
+        input:focus { border-color: var(--azul); }
+        button {
+            width: 100%; padding: 12px; background: var(--azul); color: #fff; border: none;
+            border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+        }
+        button:hover { opacity: 0.94; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <img src="{% static 'img/logo_jk.png' %}" alt="JK Energy">
+            <h1>Gestión de Credenciales</h1>
+            <p>Portal exclusivo de Recursos Humanos</p>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            {% if error %}<div class="error">{{ error }}</div>{% endif %}
+            <label for="username">Usuario</label>
+            <input type="text" id="username" name="username" required autofocus>
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required>
+                        <button type="submit">Ingresar al Portal</button>
+            <p style="text-align:center;margin-top:16px;font-size:0.75rem;color:#718096;">
+                ¿Problemas para ingresar o restablecer contraseña?<br>
+                <a href="https://wa.me/50258315390?text=Hola,%20necesito%20ayuda%20para%20ingresar%20al%20Portal%20de%20RRHH%20de%20JK%20Energy." target="_blank" style="color:#00529B;font-weight:700;text-decoration:none;">
+                    Contactar a Soporte TI ↗
+                </a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>
