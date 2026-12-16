@@ -21,7 +21,7 @@ class Empleado(models.Model):
         default=uuid.uuid4, editable=False, unique=True
     )
     codigo_empleado = models.CharField(
-        max_length=20, unique=True, blank=True, verbose_name="Código Interno (ej. JKE-001)"
+        max_length=20, unique=True, blank=True, null=True, verbose_name="Código Interno (ej. JKE-001)"
     )
     slug = models.SlugField(max_length=150, unique=True, blank=True)
     activo = models.BooleanField(

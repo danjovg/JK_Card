@@ -22,7 +22,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='empleado',
             name='codigo_empleado',
-            field=models.CharField(blank=True, max_length=20, unique=True, verbose_name='Código Interno (ej. JKE-001)'),
+            field=models.CharField(blank=True, default=None, max_length=20, null=True, unique=True, verbose_name='Código Interno (ej. JKE-001)'),
         ),
         migrations.AddField(
             model_name='empleado',
